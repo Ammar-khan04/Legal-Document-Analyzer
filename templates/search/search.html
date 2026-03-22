@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Search & Q&A | Legal Document Intelligence{% endblock %}
+{% block content %}
+<section class="page-head reveal">
+  <div>
+    <h1>Search + Q&A</h1>
+    <p class="muted">Search across all your documents by keyword or meaning. Ask questions and get answers with citations.</p>
+  </div>
+</section>
+
+<section class="grid-two reveal">
+  <div class="card">
+    <h2>Keyword search</h2>
+    <form class="stack" id="keyword-search-form" action="{% url 'search:keyword_search' %}" method="post">
+      {% csrf_token %}
+      <input type="text" name="query" placeholder="Search for a clause or term" required />
+      <select name="doc_type">
+        <option value="">All document types</option>
+        <option value="pdf">PDF</option>
+        <option value="docx">DOCX</option>
+        <option value="txt">TXT</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <div class="results"></div>
+  </div>
+
+  <div class="card">
+    <h2>Semantic search</h2>
+    <form class="stack" id="semantic-search-form" action="{% url 'search:semantic_search' %}" method="post">
+      {% csrf_token %}
+      <input type="text" name="query" placeholder="Ask in natural language" required />
+      <select name="doc_type">
+        <option value="">All document types</option>
+        <option value="pdf">PDF</option>
+        <option value="docx">DOCX</option>
+        <option value="txt">TXT</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <div class="results"></div>
+  </div>
+</section>
+
+<section class="card reveal">
+  <h2>Ask a question</h2>
+  <form class="stack" id="qa-form" action="/qa/ask/" method="post">
+    {% csrf_token %}
+    <input type="text" name="question" placeholder="e.g. Can confidential information be shared with employees?" required />
+    <button class="btn btn-primary" type="submit">Get answer</button>
+  </form>
+  <div class="answer"></div>
+</section>
+
+{% include 'search/search_scripts.html' %}
+{% endblock %}
